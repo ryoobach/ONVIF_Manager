@@ -5,11 +5,18 @@ plugins {
 android {
     namespace = "com.ryoobach.onvifmanager"
     compileSdk = 35
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+    kotlinOptions {
+        jvmTarget = "17"
+    }
     defaultConfig {
         applicationId = "com.ryoobach.onvifmanager"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.01"
+        versionCode = 2
+        versionName = "0.02"
     }
 }
