@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ONVIF_Manager_x64</AssemblyName>
+    <Version>0.01</Version>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+</Project>
