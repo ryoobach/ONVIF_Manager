@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Set build version
+        run: echo "BUILD_VERSION=0.06" >> $GITHUB_ENV
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -23,12 +25,12 @@ jobs:
           curl --retry 3 -fL https://raw.githubusercontent.com/ryoobach/build_standard/main/js_choiPD_icon.png -o android/src/main/res/drawable/js_choipd_icon.png
           test -s android/src/main/res/drawable/js_choipd_icon.png
       - name: Build Android APK
-        run: gradle :android:assembleDebug
+        run: gradle :android:assembleDebug -PbuildVersion=0.06
       - name: Prepare APK
-        run: mkdir -p dist && cp android/build/outputs/apk/debug/android-debug.apk dist/ONVIF_Manager_Android_0.05-debug.apk
+        run: mkdir -p dist && cp android/build/outputs/apk/debug/android-debug.apk dist/ONVIF_Manager_Android_0.06-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: ONVIF_Manager_Android_0.05
+          name: ONVIF_Manager_Android_0.06
           path: dist/*.apk
           if-no-files-found: error
   windows:
@@ -39,12 +41,12 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - name: Publish Windows x64
-        run: dotnet publish windows/ONVIFManager/ONVIFManager.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist
+        run: dotnet publish windows/ONVIFManager/ONVIFManager.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:Version=0.06 -o dist
       - name: Package
         shell: pwsh
-        run: Compress-Archive -Path dist/* -DestinationPath ONVIF_Manager_Windows_x64_0.05.zip
+        run: Compress-Archive -Path dist/* -DestinationPath ONVIF_Manager_Windows_x64_0.06.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: ONVIF_Manager_Windows_x64_0.05
+          name: ONVIF_Manager_Windows_x64_0.06
           path: ONVIF_Manager_Windows_x64_0.05.zip
           if-no-files-found: error
