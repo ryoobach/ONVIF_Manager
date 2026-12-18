@@ -27,32 +27,30 @@ class MainActivity : Activity() {
             hint = hintText
             setText(value)
             textSize = 14f
-            singleLine = true
+            setSingleLine(true)
             setPadding(dp(12), dp(8), dp(12), dp(8))
             background = getDrawable(android.R.drawable.edit_text)
         }
 
-    private fun addField(parent: LinearLayout, title: String, hint: String, value: String = ""): EditText {
+    private fun addField(parent: LinearLayout, title: String, hint: String, value: String = "") {
         parent.addView(label(title, 12f, true).apply {
             setTextColor(muted)
             setPadding(dp(2), dp(7), 0, dp(2))
         })
-        val edit = field(hint, value)
-        parent.addView(edit, LinearLayout.LayoutParams(
+        parent.addView(field(hint, value), LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT, dp(46)
         ).apply { bottomMargin = dp(2) })
-        return edit
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        title = "ONVIF Manager"
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(18), dp(16), dp(16))
             setBackgroundColor(Color.rgb(245, 247, 250))
         }
-
         root.addView(label("ONVIF Manager", 24f, true).apply {
             setPadding(0, 0, 0, dp(12))
         })
@@ -92,7 +90,6 @@ class MainActivity : Activity() {
         root.addView(label("카메라 네트워크 설정", 18f, true).apply {
             setPadding(0, dp(18), 0, dp(5))
         })
-
         val settings = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), dp(8), dp(14), dp(12))
@@ -126,10 +123,9 @@ class MainActivity : Activity() {
             setPadding(0, dp(18), 0, dp(8))
         }
         val logo = ImageView(this).apply {
-            try {
-                setImageResource(R.drawable.js_choipd_icon)
-                scaleType = ImageView.ScaleType.FIT_CENTER
-            } catch (_: Exception) { visibility = ImageView.GONE }
+            setImageResource(R.drawable.js_choipd_icon)
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            contentDescription = "Ryoo Jaesang & ChoiPD"
         }
         footer.addView(logo, LinearLayout.LayoutParams(dp(34), dp(34)).apply {
             rightMargin = dp(8)
@@ -138,7 +134,7 @@ class MainActivity : Activity() {
         root.addView(footer)
 
         search.setOnClickListener {
-            Toast.makeText(this, "카메라 검색 기능은 다음 단계에서 연결됩니다.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "카메라 검색 기능은 다음 개발 단계에서 연결됩니다.", Toast.LENGTH_SHORT).show()
         }
         save.setOnClickListener {
             Toast.makeText(this, "카메라 연결 후 설정 적용 기능을 사용할 수 있습니다.", Toast.LENGTH_SHORT).show()
