@@ -20,14 +20,15 @@ jobs:
       - name: Add shared branding icon
         run: |
           mkdir -p android/src/main/res/drawable
-          curl -fL https://raw.githubusercontent.com/ryoobach/build_standard/main/js_choiPD_icon.png -o android/src/main/res/drawable/js_choipd_icon.png
+          curl --retry 3 -fL https://raw.githubusercontent.com/ryoobach/build_standard/main/js_choiPD_icon.png -o android/src/main/res/drawable/js_choipd_icon.png
+          test -s android/src/main/res/drawable/js_choipd_icon.png
       - name: Build Android APK
         run: gradle :android:assembleDebug
       - name: Prepare APK
-        run: mkdir -p dist && cp android/build/outputs/apk/debug/android-debug.apk dist/ONVIF_Manager_Android_0.03-debug.apk
+        run: mkdir -p dist && cp android/build/outputs/apk/debug/android-debug.apk dist/ONVIF_Manager_Android_0.04-debug.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: ONVIF_Manager_Android_0.03
+          name: ONVIF_Manager_Android_0.04
           path: dist/*.apk
           if-no-files-found: error
   windows:
@@ -41,9 +42,9 @@ jobs:
         run: dotnet publish windows/ONVIFManager/ONVIFManager.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o dist
       - name: Package
         shell: pwsh
-        run: Compress-Archive -Path dist/* -DestinationPath ONVIF_Manager_Windows_x64_0.03.zip
+        run: Compress-Archive -Path dist/* -DestinationPath ONVIF_Manager_Windows_x64_0.04.zip
       - uses: actions/upload-artifact@v4
         with:
-          name: ONVIF_Manager_Windows_x64_0.03
-          path: ONVIF_Manager_Windows_x64_0.03.zip
+          name: ONVIF_Manager_Windows_x64_0.04
+          path: ONVIF_Manager_Windows_x64_0.04.zip
           if-no-files-found: error
